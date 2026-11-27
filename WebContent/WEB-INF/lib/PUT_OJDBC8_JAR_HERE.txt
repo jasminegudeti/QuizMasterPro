@@ -1,0 +1,18 @@
+This folder must contain the Oracle JDBC driver JAR before the project will compile/run.
+
+1. Download "ojdbc8.jar" (compatible with Oracle Database XE 18c/21c and Java 8+)
+   from the official Oracle site:
+   https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html
+
+2. Copy ojdbc8.jar into this folder:
+   WebContent/WEB-INF/lib/ojdbc8.jar
+
+3. In Eclipse, right-click the project -> Build Path -> Configure Build Path
+   -> Libraries tab -> confirm ojdbc8.jar is listed (the provided .classpath
+   file already references WebContent/WEB-INF/lib/ojdbc8.jar).
+
+4. Because everything under WEB-INF/lib is automatically deployed with the
+   web app, Tomcat will pick up the driver automatically at runtime -- no
+   separate copy into Tomcat's own /lib folder is required.
+
+See README.md in the project root for full setup instructions.

@@ -1,0 +1,42 @@
+This folder holds COMPILE-TIME-ONLY libraries. Nothing in here is deployed
+with the web app (it lives outside WebContent on purpose) — Tomcat always
+supplies the real servlet container classes itself at runtime.
+
+WHY THIS FOLDER EXISTS
+-----------------------
+A very common Eclipse Dynamic Web Project error is:
+
+  "The default superclass 'javax.servlet.http.HttpServlet', according to
+   the project's Dynamic Web Module facet version (3.1), was not found on
+   the Java Build Path."
+
+This almost always happens because someone copied servlet-api.jar into
+WebContent/WEB-INF/lib. That folder gets PACKAGED into the WAR and
+deployed alongside Tomcat's own servlet container classes, which creates
+a duplicate/conflicting HttpServlet on the runtime classpath and can also
+confuse Eclipse's "Web App Libraries" virtual container so it stops
+resolving HttpServlet correctly for JSPs (that's exactly the symptom
+"WebContent has a red mark" / "dashboard.jsp: superclass not found").
+
+THE FIX USED IN THIS PROJECT
+-----------------------------
+- servlet-api.jar (or javax.servlet-api-4.0.1.jar for Tomcat 9 / Servlet 4.0)
+  is referenced ONLY from this project-root lib/ folder, which is outside
+  WebContent and therefore never gets deployed.
+- .classpath references it directly: <classpathentry kind="lib" path="lib/servlet-api.jar"/>
+- This gives BOTH Eclipse and VS Code (which does not have Eclipse WTP's
+  server-runtime container) a real jar to resolve HttpServlet against at
+  compile time, with zero risk of it being duplicated in the deployed WAR.
+
+WHAT TO DOWNLOAD
+-----------------
+Download "javax.servlet-api-4.0.1.jar" (matches Tomcat 9's Servlet 4.0
+spec) from Maven Central, e.g.:
+https://repo1.maven.org/maven2/javax/servlet/javax.servlet-api/4.0.1/javax.servlet-api-4.0.1.jar
+
+Rename it to servlet-api.jar (or update the path in .classpath to match
+whatever filename you downloaded) and place it here:
+
+  lib/servlet-api.jar
+
+Do NOT also copy this jar into WebContent/WEB-INF/lib.

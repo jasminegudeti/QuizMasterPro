@@ -1,0 +1,1704 @@
+/* ==========================================================================
+   QuizMaster Pro - FINAL STYLE.CSS
+   PART 1 : Global + Navbar + Hero + Forms + Dashboard
+   ========================================================================== */
+
+/* ================= Root Variables ================= */
+
+
+:root{
+
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+    --secondary:#1E40AF;
+
+    --success:#16A34A;
+    --danger:#DC2626;
+    --warning:#F59E0B;
+
+    --white:#FFFFFF;
+
+    --glass-bg:rgba(255,255,255,.15);
+    --glass-border:rgba(255,255,255,.22);
+
+}
+
+
+/* ================= Reset ================= */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html,
+body{
+     font-size:90%;
+    min-height:100%;
+
+}
+
+
+/* ================= Body ================= */
+
+body{
+
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+
+    background:linear-gradient(
+    135deg,
+    #1E3A8A,
+    #2563EB,
+    #60A5FA);
+     zoom:75%;
+    
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    min-height:100vh;
+
+}
+
+
+/* ================= Container ================= */
+
+.container{
+
+    width:95%;
+
+    max-width:1300px;
+
+    margin:auto;
+
+    padding:40px;
+
+    flex:1;
+
+}
+
+
+/* ================= Glass Card ================= */
+
+.glass-card{
+
+    background:var(--glass-bg);
+
+    border:1px solid var(--glass-border);
+
+    border-radius:22px;
+
+    backdrop-filter:blur(15px);
+
+    -webkit-backdrop-filter:blur(15px);
+
+    box-shadow:
+    0 12px 35px rgba(0,0,0,.25);
+
+    padding:35px;
+
+    transition:.35s;
+
+}
+
+.glass-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 18px 45px rgba(0,0,0,.35);
+
+}
+
+
+/* ================= Navbar ================= */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 50px;
+
+    background:
+    rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:
+    1px solid rgba(255,255,255,.20);
+
+}
+
+.logo{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+.logo span{
+	
+	 color: #ffd700;
+
+}
+
+.navbar-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.navbar-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:19px;
+
+    font-weight:600;
+    margin-left: 25px;
+    
+    padding: 10px 16px;
+
+    transition:0.3s;
+
+}
+
+.navbar-links a:hover{
+
+    color:#DBEAFE;
+
+}
+
+
+/* ================= Buttons ================= */
+
+.btn{
+
+    display:inline-block;
+
+    padding:14px 34px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:var(--primary-dark);
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    background:var(--secondary);
+
+    transform:translateY(-3px);
+
+}
+
+.btn-outline{
+
+    background:transparent;
+
+    border:2px solid white;
+
+}
+
+.btn-outline:hover{
+
+    background:white;
+
+    color:var(--primary);
+
+}
+
+.btn-danger{
+
+    background:var(--danger);
+
+}
+
+.btn-danger:hover{
+
+    background:#B91C1C;
+
+}
+
+.btn-small{
+
+    padding:10px 24px;
+
+    font-size:15px;
+
+}
+
+.btn-block{
+
+    width:100%;
+
+}
+
+
+/* ================= Hero ================= */
+
+.hero{
+
+    text-align:center;
+
+    padding:90px 40px;
+
+}
+
+.hero h1{
+
+    font-size:42px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    max-width:900px;
+
+    margin:0 auto;
+    color: #f5f5f5;
+    line-height:1.8;
+
+    font-size:20px;
+
+}
+
+.hero-buttons{
+
+    margin-top:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+/* ===== Why Choose QuizMaster Pro ===== */
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    width: 260px;
+    min-height: 250px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.feature-card .icon {
+    font-size: 50px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* ================= Login/Register ================= */
+
+.form-wrapper{
+
+    max-width:600px;
+
+    margin:60px auto;
+
+}
+
+.form-wrapper h2{
+
+    font-size:42px;
+
+    margin-bottom:10px;
+
+    text-align:center;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    font-size:30px;
+
+    margin-bottom:30px;
+
+    opacity:.95;
+
+}
+
+.form-group{
+
+    margin-bottom:22px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:19px;
+
+    font-weight:600;
+
+}
+
+.form-group input{
+
+    width:100%;
+
+    padding:18px 20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    outline:none;
+
+    font-size:18px;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+}
+
+.form-group input::placeholder{
+
+    color:#E5E7EB;
+
+}
+
+.field-error{
+
+    color:#FFD6D6;
+
+    font-size:15px;
+
+    margin-top:6px;
+
+}
+
+.form-footer{
+
+    text-align:center;
+
+    margin-top:22px;
+
+    font-size:18px;
+
+}
+
+.form-footer a{
+
+    color:#DBEAFE;
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+}
+
+
+/* ================= Alerts ================= */
+
+.alert{
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+
+    font-size:18px;
+
+}
+
+.alert-success{
+
+    background:rgba(34,197,94,.25);
+
+    border:1px solid #4ADE80;
+
+}
+
+.alert-error{
+
+    background:rgba(220,38,38,.25);
+
+    border:1px solid #F87171;
+
+}
+
+
+/* ================= Dashboard ================= */
+
+.welcome-banner{
+
+    text-align:center;
+
+    margin:35px 0;
+
+}
+
+.welcome-banner h1{
+
+    font-size:40px;
+
+    margin-bottom:10px;
+
+}
+
+.welcome-banner p{
+
+    font-size:20px;
+
+}
+
+
+/* ================= Subject Grid ================= */
+
+.subject-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+.subject-card{
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.subject-card:hover{
+
+    transform:translateY(-8px) scale(1.03);
+
+}
+
+.subject-icon{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+}
+
+.subject-card h3{
+
+    font-size:26px;
+
+}
+
+.subject-card p{
+
+    margin:18px 0;
+
+    font-size:17px;
+
+    line-height:1.5;
+
+}
+/* ==========================================================================
+   PART 2 : QUIZ PAGE
+   ========================================================================== */
+
+/* ================= Quiz Card ================= */
+
+.quiz-card{
+
+    max-width:1000px;
+
+    margin:auto;
+
+}
+
+
+/* ================= Quiz Header ================= */
+
+.quiz-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    margin-bottom:25px;
+
+}
+
+.quiz-header h2{
+
+    font-size:34px;
+
+}
+
+.question-counter{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    opacity:.9;
+
+}
+
+
+/* ================= Timer ================= */
+
+.timer-box{
+
+    background:#1D4ED8;
+
+    color:white;
+
+    padding:12px 30px;
+
+    border-radius:40px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    box-shadow:
+
+    0 5px 15px rgba(0,0,0,.25);
+
+    transition:.3s;
+
+}
+
+.timer-box.warning{
+
+    background:#DC2626;
+
+    animation:pulse 1s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* ================= Progress Bar ================= */
+
+.progress-bar-outer{
+
+    width:100%;
+
+    height:14px;
+
+    background:rgba(255,255,255,.20);
+
+    border-radius:40px;
+
+    overflow:hidden;
+
+    margin:30px 0;
+
+}
+
+.progress-bar-inner{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#22C55E,#60A5FA);
+
+    transition:.4s;
+
+}
+
+
+/* ================= Question Block ================= */
+
+.question-block{
+
+    display:none;
+
+    animation:fadeQuestion .4s ease;
+
+}
+
+.question-block.active{
+
+    display:block;
+
+}
+
+@keyframes fadeQuestion{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.question-block h3{
+
+    font-size:24px;
+
+    margin-bottom:20px;
+
+}
+
+.question-text{
+
+    font-size:26px;
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+    font-weight:500;
+
+}
+
+
+/* ================= Options ================= */
+
+.option-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.option-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:18px 22px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.12);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    border:2px solid transparent;
+
+    font-size:18px;
+
+}
+
+.option-item:hover{
+
+    background:rgba(255,255,255,.22);
+
+    transform:translateX(6px);
+
+}
+
+.option-item input{
+
+    width:20px;
+
+    height:20px;
+
+    cursor:pointer;
+
+}
+
+.option-item.selected{
+
+    border:2px solid #FFFFFF;
+
+    background:rgba(255,255,255,.28);
+
+}
+
+
+/* ================= Question Palette ================= */
+
+.question-dots{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin:35px 0;
+
+}
+
+.dot{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#94A3B8;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.dot:hover{
+
+    transform:scale(1.1);
+
+}
+
+.dot.current{
+
+    background:#2563EB;
+
+    border:3px solid white;
+
+    transform:scale(1.15);
+
+}
+
+.dot.answered{
+
+    background:#16A34A;
+
+}
+
+.dot.current.answered{
+
+    background:#2563EB;
+
+}
+
+
+/* ================= Navigation ================= */
+
+.quiz-nav-buttons{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-top:40px;
+
+    flex-wrap:wrap;
+
+}
+
+#prevBtn,
+#nextBtn,
+#submitBtn{
+
+    min-width:170px;
+
+}
+
+#submitBtn{
+
+    background:#DC2626;
+
+}
+
+#submitBtn:hover{
+
+    background:#B91C1C;
+
+}
+
+
+/* ================= Responsive ================= */
+
+@media(max-width:768px){
+
+    .quiz-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .quiz-header h2{
+
+        font-size:28px;
+
+    }
+
+    .question-text{
+
+        font-size:20px;
+
+    }
+
+    .option-item{
+
+        font-size:16px;
+
+        padding:15px;
+
+    }
+
+    .quiz-nav-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .quiz-nav-buttons .btn{
+
+        width:100%;
+
+    }
+
+    #prevBtn,
+    #nextBtn,
+    #submitBtn{
+
+        width:100%;
+
+    }
+
+    .dot{
+
+        width:36px;
+
+        height:36px;
+
+        font-size:14px;
+
+    }
+
+}
+/* ==========================================================================
+   PART 3 : RESULT PAGE + PROFILE PAGE
+   ========================================================================== */
+
+
+/* ================= Result Summary ================= */
+
+.result-summary{
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+.result-summary h2{
+
+    font-size:38px;
+
+    margin-bottom:30px;
+
+}
+
+
+/* ================= Score Circle ================= */
+
+.score-circle{
+
+    width:190px;
+
+    height:190px;
+
+    margin:30px auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(255,255,255,.15);
+
+    border:8px solid #22C55E;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+.score-circle.fail{
+
+    border-color:#DC2626;
+
+}
+
+.score-value{
+
+    font-size:50px;
+
+    font-weight:bold;
+
+}
+
+.score-label{
+
+    font-size:16px;
+
+    margin-top:8px;
+
+    letter-spacing:1px;
+
+}
+
+
+/* ================= Pass / Fail Badge ================= */
+
+.result-badge{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:14px 35px;
+
+    border-radius:40px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+.result-badge.pass{
+
+    background:#16A34A;
+
+}
+
+.result-badge.fail{
+
+    background:#DC2626;
+
+}
+
+
+/* ================= Statistics ================= */
+
+.result-stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+
+    gap:20px;
+
+    margin-top:40px;
+
+}
+
+.result-stats div{
+
+    background:rgba(255,255,255,.12);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    transition:.3s;
+
+}
+
+.result-stats div:hover{
+
+    transform:translateY(-6px);
+
+    background:rgba(255,255,255,.22);
+
+}
+
+.stat-value{
+
+    font-size:36px;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+
+}
+
+
+/* ================= Score Details ================= */
+
+.score-details{
+
+    margin-top:35px;
+
+}
+
+.score-details h3{
+
+    font-size:26px;
+
+    margin:12px 0;
+
+}
+
+
+/* ================= Review ================= */
+
+.review-item{
+
+    margin-top:25px;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.12);
+
+    border-left:6px solid #16A34A;
+
+}
+
+.review-item.wrong{
+
+    border-left-color:#DC2626;
+
+}
+
+.review-question{
+
+    font-size:22px;
+
+    font-weight:600;
+
+    margin-bottom:15px;
+
+}
+
+.review-answer{
+
+    font-size:18px;
+
+    margin-top:10px;
+
+}
+
+.correct-text{
+
+    color:#4ADE80;
+
+    font-weight:bold;
+
+}
+
+.wrong-text{
+
+    color:#F87171;
+
+    font-weight:bold;
+
+}
+
+.review-explanation{
+
+    margin-top:18px;
+
+    padding-top:15px;
+
+    border-top:1px dashed rgba(255,255,255,.30);
+
+    line-height:1.8;
+
+    font-size:17px;
+
+}
+
+
+/* ================= Profile ================= */
+
+.profile-header{
+
+    text-align:center;
+
+    margin:35px 0;
+
+}
+
+.avatar-circle{
+
+    width:110px;
+
+    height:110px;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    background:#2563EB;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+}
+
+.profile-header h2{
+
+    font-size:34px;
+
+    margin-top:20px;
+
+}
+
+.profile-header p{
+
+    font-size:18px;
+
+    opacity:.9;
+
+    margin-top:8px;
+
+}
+
+
+/* ================= Stats Grid ================= */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+    margin:35px 0;
+
+}
+
+.stat-card{
+
+    text-align:center;
+
+}
+
+.stat-number{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+
+}
+
+
+/* ================= History Table ================= */
+
+.history-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+    overflow:hidden;
+
+}
+
+.history-table th{
+
+    background:rgba(255,255,255,.20);
+
+    font-size:18px;
+
+    padding:16px;
+
+}
+
+.history-table td{
+
+    padding:16px;
+
+    font-size:17px;
+
+    border-bottom:1px solid rgba(255,255,255,.15);
+
+}
+
+.history-table tr:hover{
+
+    background:rgba(255,255,255,.08);
+
+}
+
+
+/* ================= Responsive ================= */
+
+@media(max-width:768px){
+
+    .score-circle{
+
+        width:160px;
+
+        height:160px;
+
+    }
+
+    .score-value{
+
+        font-size:40px;
+
+    }
+
+    .result-summary h2{
+
+        font-size:30px;
+
+    }
+
+    .review-question{
+
+        font-size:18px;
+
+    }
+
+    .review-answer{
+
+        font-size:16px;
+
+    }
+
+    .history-table{
+
+        display:block;
+
+        overflow-x:auto;
+
+    }
+
+}
+/* ==========================================================================
+   PART 4 : FOOTER + ANIMATIONS + RESPONSIVE + FINAL POLISH
+   ========================================================================== */
+
+
+/* ================= Footer ================= */
+
+.footer{
+
+    margin-top:auto;
+
+    text-align:center;
+
+    padding:15px;
+
+    font-size:16px;
+
+    color:white;
+
+    background:rgba(255,255,255,.08);
+
+    border-top:1px solid rgba(255,255,255,.15);
+
+}
+
+
+/* ================= Fade Animation ================= */
+
+.glass-card{
+
+    animation:fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ================= Card Hover ================= */
+
+.subject-card:hover,
+.feature-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.btn{
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+/* ================= Scrollbar ================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#1E3A8A;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#60A5FA;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#2563EB;
+
+}
+
+
+/* ================= Text Selection ================= */
+
+::selection{
+
+    background:#2563EB;
+
+    color:white;
+
+}
+
+
+/* ================= Links ================= */
+
+a{
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    opacity:.9;
+
+}
+
+
+/* ================= Responsive ================= */
+
+@media(max-width:992px){
+
+    .container{
+
+        padding:20px;
+
+    }
+
+    .navbar{
+
+        padding:18px 50px;
+
+    }
+
+    .hero h1{
+
+        font-size:42px;
+
+    }
+
+    .hero p{
+
+        font-size:18px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+
+        font-size:15px;
+
+    }
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        text-align:center;
+
+    }
+
+    .navbar-links{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:15px;
+
+    }
+
+    .logo{
+
+        font-size:34px;
+        font-weight: 700;
+
+    }
+
+    .glass-card{
+
+        padding:22px;
+
+        border-radius:15px;
+
+    }
+
+    .hero{
+
+        padding:60px 15px;
+
+    }
+
+    .hero h1{
+
+        font-size:34px;
+
+    }
+
+    .hero p{
+
+        font-size:17px;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .hero-buttons .btn{
+
+        width:100%;
+
+    }
+
+    .subject-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .features{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .container{
+
+        padding:15px;
+
+    }
+
+    .logo{
+
+        font-size:22px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+        font-size:15px;
+
+        padding:12px 20px;
+
+    }
+
+    .form-group input{
+
+        font-size:16px;
+
+    }
+
+    .form-wrapper h2{
+
+        font-size:30px;
+
+    }
+
+    .welcome-banner h1{
+
+        font-size:30px;
+
+    }
+
+    .subject-card h3{
+
+        font-size:22px;
+
+    }
+
+}
+
+
+/* ================= End ================= */
